@@ -1,0 +1,19 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - yum install -y curl git
+
+      - curl https://raw.githubusercontent.com/git-ftp/git-ftp/master/git-ftp > git-ftp
+      - chmod +x git-ftp
+      - mv git-ftp /usr/local/bin/git-ftp
+
+  build:
+    commands:
+      - echo "Deploying via FTP..."
+
+      - git ftp init \
+        --user "$FTP_USERNAME" \
+        --passwd "$FTP_PASSWORD" \
+        ftp://$FTP_HOST/
